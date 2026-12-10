@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zeroth power of the polynomial is one, so the row-zero entry at k equal to zero is one. The constant and highest-degree coefficients remain defined.",
+      "clause": "coefficient-definition",
+      "conclusion": "The integer-valued coefficient on the left of the equality implements the defined triangle entry T at the given pair.",
+      "definitions": "The source NAME and first FORMULA line specify powers of the polynomial with coefficients one at degrees zero through three. Polynomial.coeff extracts exactly the stated degree.",
+      "dependencies": "Mathlib provides the ring of integer polynomials, polynomial powers and coefficient extraction. The target uses their ordinary meanings without a supplementary assumption.",
+      "hypotheses": "Natural n gives a nonnegative exponent and natural k gives a nonnegative coefficient index. The surrounding implication restricts the column to its stated row.",
+      "nonvacuity": "The domain includes row zero and every positive row with column zero. Polynomial powers and coefficient extraction are total on these indices.",
+      "quantifiers": "The coefficient is formed for every natural row n and natural column k covered by the conjecture.",
+      "scope_and_credit": "The coefficient triangle is the definition in OEIS A008287 NAME and FORMULA, while the conjectured expansion is Werner Schulte's dated contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is zero the hypothesis allows exactly k equal to zero. For every n, both columns zero and three times n are included.",
+      "clause": "universal-index-bounds",
+      "conclusion": "For every pair satisfying these bounds the subsequent coefficient equality is required in the positive proof direction.",
+      "definitions": "Natural numbers include zero. The product three times n is the maximal column in the source triangle.",
+      "dependencies": "The natural-number order and multiplication represent the elementary integer bounds directly. The source domain needs no auxiliary predicate.",
+      "hypotheses": "The sole explicit hypothesis k ≤ 3 * n is precisely the remaining upper bound in the source. No positivity or additional divisibility restriction is introduced.",
+      "nonvacuity": "For any natural n, choosing k equal to zero satisfies the inequality, and each row has a finite nonempty range of admissible columns.",
+      "quantifiers": "The universal natural-number binders encode every integer n at least zero and every integer k at least zero.",
+      "scope_and_credit": "The full bounds are explicit in OEIS FORMULA line 332 attributed to Werner Schulte on 9 September 2015. The fixed upstream result has those same arguments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints j equal to zero and j equal to k occur once each. If j exceeds n the first binomial vanishes, so truncated subtraction in the second binomial cannot affect the sum.",
+      "clause": "alternating-expansion",
+      "conclusion": "The right side uses base negative two raised to j, multiplied by choose n j and choose (3n−2j) (k−j). The left side is the specified coefficient.",
+      "definitions": "Finset.range (k + 1) enumerates the integers from zero through k. Nat.choose supplies the two binomials and coercion to integers preserves their values.",
+      "dependencies": "Mathlib finite sums, integer powers and natural binomial coefficients implement the displayed formula. The fixed theorem result has exactly this sum after unfolding its T definition.",
+      "hypotheses": "The equality has only the surrounding source index restriction. Every summand is defined using natural binomial indices and signed integer arithmetic.",
+      "nonvacuity": "Each admissible pair has at least the j equal to zero term. The formula asserts a genuine equality of explicitly computed integer quantities.",
+      "quantifiers": "The conjecture is an equality for all admissible n and k. The index j is bound by the finite sum, independently for each pair.",
+      "scope_and_credit": "The equality is the complete Schulte 2015 conjecture in OEIS A008287. The Trureturing declaration proves it for all source indices and is credited as a later formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=k=0 the range contains j=0. For k>n the extra terms j>n vanish regardless of the second upper index. When j=k its lower index is zero.",
+      "clause": "sum-and-binomial-conventions",
+      "conclusion": "The natural-index expression and the source sum therefore assign the same value to every contributing term, including the terms made zero by binomial bounds.",
+      "definitions": "Nat.choose is zero when its lower index exceeds its upper index. The integer coercions preserve zero. Natural subtraction truncates at zero.",
+      "dependencies": "Mathlib Nat.choose and Finset.range encode these conventions. The target introduces no axiom for negative upper binomial indices and zero factors make those cases irrelevant.",
+      "hypotheses": "Whenever j ≤ n and j ≤ k, both 3n−2j and k−j are nonnegative in ordinary arithmetic. For j > n the first binomial is zero under the stated convention.",
+      "nonvacuity": "The conventions are automatic properties of ordinary natural binomial coefficients and finite summation, so they impose no further restriction on n or k.",
+      "quantifiers": "Every j in the sum is natural and satisfies zero ≤ j ≤ k. The ordinary zero convention applies to all nonnegative upper and lower binomial indices.",
+      "scope_and_credit": "These assumptions explain the source formula's ordinary binomial convention and the precise representation used by the archived Trureturing result. They leave its entire stated range intact.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d499c0c2749cb12a0a9a7b56b8f0d6fbc46c12731a7a4dfa55b4e0687f8d2e97",
+  "repository": "lean4human/L4H-20261210-164038-3ED6-oeis-a008287-schulte-quadrinomial-alternating-binomial",
+  "reviewer_operation": "site-review-yGXaC1kXWwnfptF7FkDGZP6TUuLEw89c30aR1cTevv4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A008287 entry identifies the coefficient triangle in NAME line 131 and FORMULA line 316, and states the full conjecture at FORMULA line 332. The formula's universal index bounds, coefficient definition, exact alternating equality, and binomial and finite-sum conventions are covered by the four paired frozen README and Target clauses. The only explicitly conjectured line in the archived entry is Schulte's 2015 contribution. The other stated formulas, generating function, interpretations and programs introduce no independent open subquestion. The original conjecture and fixed later complete Trureturing proof are credited at their respective coordinates.",
+  "source_digest": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402",
+  "target_id": "proposition"
+}

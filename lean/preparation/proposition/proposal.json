@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T(n,k)$ be the coefficient of $x^k$ in the polynomial $(1+x+x^2+x^3)^n$ over the integers. These coefficients form the triangle OEIS A008287.\n\n$$\nT(n,k)=[x^k](1+x+x^2+x^3)^n.\n$$",
+      "id": "coefficient-definition",
+      "lean_fragment": "((1 + X + X ^ 2 + X ^ 3 : ℤ[X]) ^ n).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Schulte conjectured that for every integer $n\\ge 0$ and every integer $k$ with $0\\le k\\le 3n$,",
+      "id": "universal-index-bounds",
+      "lean_fragment": "∀ (n k : ℕ), k ≤ 3 * n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)=\\sum_{j=0}^{k}(-2)^j\\binom{n}{j}\\binom{3n-2j}{k-j}.",
+      "id": "alternating-expansion",
+      "lean_fragment": "((1 + X + X ^ 2 + X ^ 3 : ℤ[X]) ^ n).coeff k =\n      ∑ j ∈ Finset.range (k + 1),\n        (-2 : ℤ) ^ j * (n.choose j : ℤ) *\n          ((3 * n - 2 * j).choose (k - j) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices satisfy $n,k\\in\\mathbb{N}$ (including zero) and $k\\le 3n$. The sum includes both endpoints $j=0$ and $j=k$. For $j>n$ the summand is zero by the convention $\\binom{n}{j}=0$. For $j\\le n$, the upper index $3n-2j$ is nonnegative, and $\\binom{a}{b}=0$ for $b>a$ with $a,b\\ge 0$.",
+      "id": "sum-and-binomial-conventions",
+      "lean_fragment": "∑ j ∈ Finset.range (k + 1),\n        (-2 : ℤ) ^ j * (n.choose j : ℤ) *\n          ((3 * n - 2 * j).choose (k - j) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0da30d260b216deeba8a3e50459bf26e55b23b58",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition captures the full equality for every nonnegative integer row and each column from zero through three times that row, with a finite sum including both endpoints over the integers.",
+      "credit": "Werner Schulte proposed this identity in the FORMULA field of OEIS A008287 on 9 September 2015. The fixed Trureturing definition T and theorem result give the later full formalized proof, recorded in the prior-solution reference.",
+      "motivation": "The A008287 quadrinomial triangle counts coefficients in powers of a four-term polynomial. Schulte's expansion expresses each entry using ordinary binomial coefficients and a signed power of two.",
+      "statement": "Let $T(n,k)$ be the coefficient of $x^k$ in the polynomial $(1+x+x^2+x^3)^n$ over the integers. These coefficients form the triangle OEIS A008287.\n\n$$\nT(n,k)=[x^k](1+x+x^2+x^3)^n.\n$$\n\nSchulte conjectured that for every integer $n\\ge 0$ and every integer $k$ with $0\\le k\\le 3n$,\n\n$$\nT(n,k)=\\sum_{j=0}^{k}(-2)^j\\binom{n}{j}\\binom{3n-2j}{k-j}.\n$$",
+      "title": "Schulte’s alternating binomial conjecture for the quadrinomial coefficients (OEIS A008287)"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖任意非负整数行与从零到该行行号三倍的全部整数列，整系数多项式取系数与含两个端点的有限交错和完全相等。",
+      "credit": "Werner Schulte 于 2015 年 9 月 9 日在 OEIS A008287 的 FORMULA 栏提出该猜想。固定 Trureturing 版本的定义 T 与定理 result 已对完整范围给出形式化证明，相应链接保存为已有解答引文。",
+      "motivation": "OEIS A008287 四项式系数三角形来自四项多项式的幂。Schulte 的展开将各项系数表示为普通二项式系数的乘积与负二的整数次幂组成的交错和。",
+      "statement": "设 $T(n,k)$ 为整系数多项式 $(1+x+x^2+x^3)^n$ 中 $x^k$ 的系数。这些系数构成 OEIS A008287 的四项式系数三角形。\n\n$$\nT(n,k)=[x^k](1+x+x^2+x^3)^n.\n$$\n\nSchulte 猜想，对任意非负整数 $n$ 和满足 $0\\le k\\le 3n$ 的整数 $k$，均有\n\n$$\nT(n,k)=\\sum_{j=0}^{k}(-2)^j\\binom{n}{j}\\binom{3n-2j}{k-j}.\n$$",
+      "title": "Schulte 关于四项式系数的交错二项式展开猜想（OEIS A008287）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164038-3ED6-oeis-a008287-schulte-quadrinomial-alternating-binomial",
+  "review_scope": {
+    "boundary_cases": "Zero rows and endpoint columns are allowed. The summation includes zero and k. Extra terms with j greater than n vanish, making natural subtraction harmless, and k minus j is always nonnegative.",
+    "correspondence": {
+      "conclusion": "The target equates that coefficient to the exact alternating product of two binomial coefficients with base negative two to the jth power and the stated binomial indices.",
+      "correspondence": "Both decoded language versions preserve the coefficient, equal sign, signs, indices, endpoints and integer domain. The actual English text matches the frozen README, and the Chinese equations and assumptions carry the same meaning.",
+      "definitions": "The coefficient of degree k in the nth power of the integer polynomial with four unit coefficients is expressed directly by Polynomial.coeff. Natural binomial coefficients are coerced to integers.",
+      "hypotheses": "Natural indices include zero, and the implication k ≤ 3 * n gives the inclusive upper bound. All finite-sum indices from zero through k are included.",
+      "reviewer": "site-review-yGXaC1kXWwnfptF7FkDGZP6TUuLEw89c30aR1cTevv4",
+      "scope": "The complete 2015 Schulte identity is registered as an original conjecture with a later full formalized solution. The other asserted OEIS formulas belong to different mathematical statements.",
+      "source_statement": "The archived A008287 HTML NAME at line 131 and FORMULA at line 316 define the triangle. Line 332 gives the sole explicitly conjectured identity attributed to Werner Schulte, dated 9 September 2015."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses standard polynomial coefficients, natural binomial coefficients and finite sums. The separate fixed upstream theorem is a complete proof of this proposition after unfolding its coefficient definition.",
+    "domains": "The indices n, k, j and the binomial arguments are natural numbers, while the polynomial and summand values are integers.",
+    "nonvacuity": "For each n, k equal to zero is allowed. The polynomial and finite sum are defined for every admissible pair, and they express a substantive coefficient identity.",
+    "preparer": "site-publication-0da30d260b216deeba8a3e50459bf26e55b23b58",
+    "reviewer": "site-review-yGXaC1kXWwnfptF7FkDGZP6TUuLEw89c30aR1cTevv4",
+    "source_sha256": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402",
+    "target_digest": "cc715b65f16637d1aceefbf93e32d8d7fb645c5808ba9ff190d08b1c85cc302f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A008287, FORMULA (%F), Werner Schulte’s conjectured identity dated 9 September 2015. The NAME (%N) and the first FORMULA line define the coefficient triangle.",
+    "path": "README.md",
+    "prior_credit": "Werner Schulte proposed the expansion in the OEIS entry on 9 September 2015. Trureturing later proved the full integer coefficient identity for every nonnegative row and every index from zero through three times the row index.",
+    "revision": "0da30d260b216deeba8a3e50459bf26e55b23b58",
+    "sha256": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402"
+  },
+  "source_digest": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402",
+  "sources": {
+    "README.md": {
+      "sha256": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), k ≤ 3 * n →\n    ((1 + X + X ^ 2 + X ^ 3 : ℤ[X]) ^ n).coeff k =\n      ∑ j ∈ Finset.range (k + 1),\n        (-2 : ℤ) ^ j * (n.choose j : ℤ) *\n          ((3 * n - 2 * j).choose (k - j) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "cc715b65f16637d1aceefbf93e32d8d7fb645c5808ba9ff190d08b1c85cc302f"
+  },
+  "target_id": "proposition"
+}
