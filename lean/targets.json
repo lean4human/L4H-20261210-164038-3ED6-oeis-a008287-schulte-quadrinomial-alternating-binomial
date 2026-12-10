@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164038-3ED6-oeis-a008287-schulte-quadrinomial-alternating-binomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,k)$ be the coefficient of $x^k$ in the polynomial $(1+x+x^2+x^3)^n$ over the integers. These coefficients form the triangle OEIS A008287.\n\n$$\nT(n,k)=[x^k](1+x+x^2+x^3)^n.\n$$\n\nSchulte conjectured that for every integer $n\\ge 0$ and every integer $k$ with $0\\le k\\le 3n$,\n\n$$\nT(n,k)=\\sum_{j=0}^{k}(-2)^j\\binom{n}{j}\\binom{3n-2j}{k-j}.\n$$",
+          "title": "Schulte’s alternating binomial conjecture for the quadrinomial coefficients (OEIS A008287)",
+          "value": "The expansion expresses each quadrinomial coefficient as an alternating sum of products of ordinary binomial coefficients."
+        },
+        "zh": {
+          "statement": "设 $T(n,k)$ 为整系数多项式 $(1+x+x^2+x^3)^n$ 中 $x^k$ 的系数。这些系数构成 OEIS A008287 的四项式系数三角形。\n\n$$\nT(n,k)=[x^k](1+x+x^2+x^3)^n.\n$$\n\nSchulte 猜想，对任意非负整数 $n$ 和满足 $0\\le k\\le 3n$ 的整数 $k$，均有\n\n$$\nT(n,k)=\\sum_{j=0}^{k}(-2)^j\\binom{n}{j}\\binom{3n-2j}{k-j}.\n$$",
+          "title": "Schulte 关于四项式系数的交错二项式展开猜想（OEIS A008287）",
+          "value": "该展开把每个四项式系数表示为普通二项式系数乘积的交错和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "A008287, FORMULA (%F), Werner Schulte’s conjectured identity dated 9 September 2015. The NAME (%N) and the first FORMULA line define the coefficient triangle.",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte proposed the expansion in the OEIS entry on 9 September 2015. Trureturing later proved the full integer coefficient identity for every nonnegative row and every index from zero through three times the row index.",
+        "revision": "0da30d260b216deeba8a3e50459bf26e55b23b58",
+        "sha256": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402"
+      },
+      "state": "preparing",
+      "target_digest": "cc715b65f16637d1aceefbf93e32d8d7fb645c5808ba9ff190d08b1c85cc302f"
+    }
+  }
 }
