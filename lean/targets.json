@@ -24,6 +24,30 @@
           "value": "该展开把每个四项式系数表示为普通二项式系数乘积的交错和。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero rows and endpoint columns are allowed. The summation includes zero and k. Extra terms with j greater than n vanish, making natural subtraction harmless, and k minus j is always nonnegative.",
+        "correspondence": {
+          "conclusion": "The target equates that coefficient to the exact alternating product of two binomial coefficients with base negative two to the jth power and the stated binomial indices.",
+          "correspondence": "Both decoded language versions preserve the coefficient, equal sign, signs, indices, endpoints and integer domain. The actual English text matches the frozen README, and the Chinese equations and assumptions carry the same meaning.",
+          "definitions": "The coefficient of degree k in the nth power of the integer polynomial with four unit coefficients is expressed directly by Polynomial.coeff. Natural binomial coefficients are coerced to integers.",
+          "hypotheses": "Natural indices include zero, and the implication k ≤ 3 * n gives the inclusive upper bound. All finite-sum indices from zero through k are included.",
+          "reviewer": "site-review-yGXaC1kXWwnfptF7FkDGZP6TUuLEw89c30aR1cTevv4",
+          "scope": "The complete 2015 Schulte identity is registered as an original conjecture with a later full formalized solution. The other asserted OEIS formulas belong to different mathematical statements.",
+          "source_statement": "The archived A008287 HTML NAME at line 131 and FORMULA at line 316 define the triangle. Line 332 gives the sole explicitly conjectured identity attributed to Werner Schulte, dated 9 September 2015."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses standard polynomial coefficients, natural binomial coefficients and finite sums. The separate fixed upstream theorem is a complete proof of this proposition after unfolding its coefficient definition.",
+        "domains": "The indices n, k, j and the binomial arguments are natural numbers, while the polynomial and summand values are integers.",
+        "evidence": {
+          "audit_sha256": "6beebe119197073b19d8d41b266ee612c189819c36e69da98b8c14db28d6dae7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d499c0c2749cb12a0a9a7b56b8f0d6fbc46c12731a7a4dfa55b4e0687f8d2e97"
+        },
+        "nonvacuity": "For each n, k equal to zero is allowed. The polynomial and finite sum are defined for every admissible pair, and they express a substantive coefficient identity.",
+        "preparer": "site-publication-0da30d260b216deeba8a3e50459bf26e55b23b58",
+        "reviewer": "site-review-yGXaC1kXWwnfptF7FkDGZP6TUuLEw89c30aR1cTevv4",
+        "source_sha256": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402",
+        "target_digest": "cc715b65f16637d1aceefbf93e32d8d7fb645c5808ba9ff190d08b1c85cc302f"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "0da30d260b216deeba8a3e50459bf26e55b23b58",
         "sha256": "d0a1b845769cad25b1dbcb60a6ac67c366146a758d8e2daa6dbb70ff91d5c402"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cc715b65f16637d1aceefbf93e32d8d7fb645c5808ba9ff190d08b1c85cc302f"
     }
   }
